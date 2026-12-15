@@ -33,7 +33,12 @@ Decompilation of `Quoyle.exe` (x86 32-bit Windows PE, Hot Soup Processor 2.x run
 
 ## Building & objdiff Workflow
 
-Build all 32-bit COFF object files for `objdiff`:
+Build all 32-bit COFF object files into `build/base/` with Ninja:
+```powershell
+ninja
+```
+
+Or via PowerShell:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/build_objs.ps1
 ```

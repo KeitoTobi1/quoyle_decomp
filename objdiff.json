@@ -1,12 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
-  "custom_make": "powershell",
-  "custom_args": [
-    "-ExecutionPolicy",
-    "Bypass",
-    "-File",
-    "scripts/build_objs.ps1"
-  ],
+  "custom_make": "ninja",
+  "custom_args": [],
   "build_target": false,
   "build_base": true,
   "watch_patterns": [

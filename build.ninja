@@ -1,0 +1,23 @@
+# Native Ninja build for Quoyle.exe 32-bit COFF objects (objdiff)
+cxx = g++
+cxxflags = -m32 -O2 -fpermissive -w -Iinclude
+
+rule cxx
+  command = $cxx $cxxflags -c $in -o $out
+  description = CXX $out
+
+build build/base/quoyle_globals.o:   cxx src/quoyle_globals.cpp
+build build/base/quoyle_callbacks.o: cxx src/quoyle_callbacks.cpp
+build build/base/hsp_wnd_ui.o:       cxx src/hsp_wnd_ui.cpp
+build build/base/hsp_gfx.o:          cxx src/hsp_gfx.cpp
+build build/base/hsp_dpm_file.o:     cxx src/hsp_dpm_file.cpp
+build build/base/hsp_sys_cmd.o:      cxx src/hsp_sys_cmd.cpp
+build build/base/hsp_ext_dlg.o:      cxx src/hsp_ext_dlg.cpp
+build build/base/hsp_var_expr.o:     cxx src/hsp_var_expr.cpp
+build build/base/hsp_vm.o:           cxx src/hsp_vm.cpp
+build build/base/hsp_mag.o:          cxx src/hsp_mag.cpp
+build build/base/hsp_winmain.o:      cxx src/hsp_winmain.cpp
+build build/base/hsp_mci.o:          cxx src/hsp_mci.cpp
+build build/base/hsp_mem_util.o:     cxx src/hsp_mem_util.cpp
+
+default build/base/quoyle_globals.o build/base/quoyle_callbacks.o build/base/hsp_wnd_ui.o build/base/hsp_gfx.o build/base/hsp_dpm_file.o build/base/hsp_sys_cmd.o build/base/hsp_ext_dlg.o build/base/hsp_var_expr.o build/base/hsp_vm.o build/base/hsp_mag.o build/base/hsp_winmain.o build/base/hsp_mci.o build/base/hsp_mem_util.o

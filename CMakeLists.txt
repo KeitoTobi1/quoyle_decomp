@@ -4,14 +4,9 @@ project(quoyle_decomp LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Target x86 32-bit Windows to match Quoyle.exe pointer size (4 bytes)
-if(MSVC)
-    add_compile_options(/W2)
-else()
-    add_compile_options(-m32 -fpermissive -w)
-endif()
+option(QUOYLE_BUILD_EXE "Also link Quoyle.exe (requires 32-bit target libraries)" OFF)
 
-add_executable(Quoyle WIN32
+set(QUOYLE_SOURCES
     src/quoyle_globals.cpp
     src/quoyle_callbacks.cpp
     src/hsp_wnd_ui.cpp
@@ -27,5 +22,20 @@ add_executable(Quoyle WIN32
     src/hsp_mem_util.cpp
 )
 
-target_include_directories(Quoyle PRIVATE include)
-target_link_libraries(Quoyle PRIVATE user32 gdi32 comdlg32 winmm kernel32)
+add_library(quoyle_objs OBJECT ${QUOYLE_SOURCES})
+target_include_directories(quoyle_objs PRIVATE include)
+
+if(MSVC)
+    target_compile_options(quoyle_objs PRIVATE /W2 /O2)
+else()
+    # Compile 32-bit x86 COFF objects for objdiff matching
+    target_compile_options(quoyle_objs PRIVATE -m32 -O2 -fpermissive -w)
+endif()
+
+if(QUOYLE_BUILD_EXE)
+    add_executable(Quoyle WIN32 $<TARGET_OBJECTS:quoyle_objs>)
+    target_link_libraries(Quoyle PRIVATE user32 gdi32 comdlg32 winmm kernel32)
+    if(NOT MSVC)
+        target_link_options(Quoyle PRIVATE -m32)
+    endif()
+endif()
