@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+  "custom_make": "powershell",
+  "custom_args": [
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "scripts/build_objs.ps1"
+  ],
+  "build_target": false,
+  "build_base": true,
+  "watch_patterns": [
+    "src/*.cpp",
+    "include/*.h"
+  ],
+  "units": [
+    {
+      "name": "hsp_wnd_ui",
+      "target_path": "build/target/hsp_wnd_ui.o",
+      "base_path": "build/base/hsp_wnd_ui.o",
+      "metadata": {
+        "source_path": "src/hsp_wnd_ui.cpp"
+      }
+    },
+    {
+      "name": "hsp_gfx",
+      "target_path": "build/target/hsp_gfx.o",
+      "base_path": "build/base/hsp_gfx.o",
+      "metadata": {
+        "source_path": "src/hsp_gfx.cpp"
+      }
+    },
+    {
+      "name": "hsp_dpm_file",
+      "target_path": "build/target/hsp_dpm_file.o",
+      "base_path": "build/base/hsp_dpm_file.o",
+      "metadata": {
+        "source_path": "src/hsp_dpm_file.cpp"
+      }
+    },
+    {
+      "name": "hsp_sys_cmd",
+      "target_path": "build/target/hsp_sys_cmd.o",
+      "base_path": "build/base/hsp_sys_cmd.o",
+      "metadata": {
+        "source_path": "src/hsp_sys_cmd.cpp"
+      }
+    },
+    {
+      "name": "hsp_ext_dlg",
+      "target_path": "build/target/hsp_ext_dlg.o",
+      "base_path": "build/base/hsp_ext_dlg.o",
+      "metadata": {
+        "source_path": "src/hsp_ext_dlg.cpp"
+      }
+    },
+    {
+      "name": "hsp_var_expr",
+      "target_path": "build/target/hsp_var_expr.o",
+      "base_path": "build/base/hsp_var_expr.o",
+      "metadata": {
+        "source_path": "src/hsp_var_expr.cpp"
+      }
+    },
+    {
+      "name": "hsp_vm",
+      "target_path": "build/target/hsp_vm.o",
+      "base_path": "build/base/hsp_vm.o",
+      "metadata": {
+        "source_path": "src/hsp_vm.cpp"
+      }
+    },
+    {
+      "name": "hsp_mag",
+      "target_path": "build/target/hsp_mag.o",
+      "base_path": "build/base/hsp_mag.o",
+      "metadata": {
+        "source_path": "src/hsp_mag.cpp"
+      }
+    },
+    {
+      "name": "hsp_winmain",
+      "target_path": "build/target/hsp_winmain.o",
+      "base_path": "build/base/hsp_winmain.o",
+      "metadata": {
+        "source_path": "src/hsp_winmain.cpp"
+      }
+    },
+    {
+      "name": "hsp_mci",
+      "target_path": "build/target/hsp_mci.o",
+      "base_path": "build/base/hsp_mci.o",
+      "metadata": {
+        "source_path": "src/hsp_mci.cpp"
+      }
+    },
+    {
+      "name": "hsp_mem_util",
+      "target_path": "build/target/hsp_mem_util.o",
+      "base_path": "build/base/hsp_mem_util.o",
+      "metadata": {
+        "source_path": "src/hsp_mem_util.cpp"
+      }
+    },
+    {
+      "name": "quoyle_callbacks",
+      "target_path": "build/target/quoyle_callbacks.o",
+      "base_path": "build/base/quoyle_callbacks.o",
+      "metadata": {
+        "source_path": "src/quoyle_callbacks.cpp"
+      }
+    },
+    {
+      "name": "quoyle_globals",
+      "target_path": "build/target/quoyle_globals.o",
+      "base_path": "build/base/quoyle_globals.o",
+      "metadata": {
+        "source_path": "src/quoyle_globals.cpp"
+      }
+    }
+  ]
+}
