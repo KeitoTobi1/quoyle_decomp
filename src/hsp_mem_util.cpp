@@ -1,4 +1,4 @@
-﻿// Module: hsp_mem_util.cpp
+// Module: hsp_mem_util.cpp
 // Description: Memory, Heap, String & DLL Call Utilities (incl. ll_callfunc)
 
 #include "ghidra_compat.h"

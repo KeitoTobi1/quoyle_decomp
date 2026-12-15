@@ -1,4 +1,4 @@
-﻿// Module: hsp_vm.cpp
+// Module: hsp_vm.cpp
 // Description: HSP2 Virtual Machine & Built-in Commands
 
 #include "ghidra_compat.h"

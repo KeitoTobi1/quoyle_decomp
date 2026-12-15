@@ -1,4 +1,4 @@
-﻿// Module: hsp_var_expr.cpp
+// Module: hsp_var_expr.cpp
 // Description: Variable Management & Expression Evaluator
 
 #include "ghidra_compat.h"

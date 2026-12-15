@@ -1,4 +1,4 @@
-﻿// Module: hsp_mci.cpp
+// Module: hsp_mci.cpp
 // Description: MCI Audio/Video & Sound Playback
 
 #include "ghidra_compat.h"

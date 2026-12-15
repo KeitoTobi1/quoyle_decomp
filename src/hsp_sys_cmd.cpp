@@ -1,4 +1,4 @@
-﻿// Module: hsp_sys_cmd.cpp
+// Module: hsp_sys_cmd.cpp
 // Description: System Info, Display Settings & Main Command Dispatcher
 
 #include "ghidra_compat.h"
